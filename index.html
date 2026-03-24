@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Výzva 10 000 kroků | ALPS tým</title>
+    <!-- Tailwind CSS přes CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .bg-gradient-mobile {
+            background: linear-gradient(180deg, #0f172a 0%, #2563eb 100%);
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 overflow-x-hidden">
+
+    <!-- Horní část (Hero) -->
+    <header class="bg-gradient-mobile text-white pt-12 pb-20 px-6 rounded-b-[3rem] shadow-xl text-center">
+        <div class="max-w-md mx-auto">
+            <div class="inline-block bg-white/20 p-3 rounded-2xl mb-4 backdrop-blur-sm">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21h18M3 21l8-11 3 4 4-7 4 14H3z" />
+                </svg>
+            </div>
+            <h1 class="text-3xl font-extrabold mb-2 tracking-tight">ALPS tým</h1>
+            <p class="text-lg opacity-90 font-light text-blue-100">Společně zdoláme i ty nejvyšší vrcholy!</p>
+        </div>
+    </header>
+
+    <main class="max-w-md mx-auto px-5 -mt-12 pb-12">
+        <!-- Sekce s formulářem -->
+        <div id="registration-card" class="bg-white rounded-3xl shadow-2xl p-6 mb-10 border border-white">
+            <h2 class="text-xl font-bold mb-6 text-slate-800">Žádost o zaslání pozvánky</h2>
+            
+            <form id="invite-form" action="https://formspree.io/f/xeerywqb" method="POST" class="space-y-4">
+                <div>
+                    <label for="personal-number" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1 ml-1 font-mono">Osobní číslo</label>
+                    <input type="text" name="osobni_cislo" id="personal-number" required placeholder="Např. 123456"
+                        class="w-full px-4 py-4 rounded-2xl bg-slate-50 border-none ring-1 ring-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition-all text-base text-slate-700">
+                </div>
+
+                <div>
+                    <label for="full-name" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1 ml-1 font-mono">Jméno a příjmení</label>
+                    <input type="text" name="jmeno" id="full-name" required placeholder="Např. Jan Novák"
+                        class="w-full px-4 py-4 rounded-2xl bg-slate-50 border-none ring-1 ring-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition-all text-base text-slate-700">
+                </div>
+                
+                <div>
+                    <label for="email" class="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1 ml-1 font-mono">E-mailová adresa</label>
+                    <input type="email" name="email" id="email" required placeholder="vas@email.cz"
+                        class="w-full px-4 py-4 rounded-2xl bg-slate-50 border-none ring-1 ring-slate-200 focus:ring-2 focus:ring-blue-500 outline-none transition-all text-base text-slate-700">
+                </div>
+
+                <button type="submit" id="submit-btn"
+                    class="w-full bg-blue-600 text-white font-bold py-5 rounded-2xl shadow-lg shadow-blue-200 active:scale-95 active:bg-blue-700 transition-all duration-150 text-base flex items-center justify-center gap-2 uppercase tracking-wide">
+                    <span>Chci být členem ALPS týmu</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </button>
+            </form>
+        </div>
+
+        <!-- Potvrzovací box -->
+        <div id="success-box" class="hidden bg-white rounded-3xl shadow-2xl p-8 mb-10 border border-blue-100">
+            <div class="flex flex-col items-center text-center">
+                <div class="bg-emerald-100 text-emerald-600 p-4 rounded-full mb-6">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <h2 class="text-2xl font-bold text-slate-800 mb-4 text-pretty">Žádost odeslána!</h2>
+                
+                <p class="text-sm leading-relaxed text-slate-600 mb-8 px-2">
+                    Pokud ještě nemáš účet na portále deseticitkroku, tak se registruj předtím, než použiješ pozvánku z emailu.
+                </p>
+
+                <!-- Velké modré tlačítko pro registraci -->
+                <a href="https://portal.desettisickroku.cz/register" target="_blank" 
+                    class="w-full bg-blue-600 text-white font-bold py-5 rounded-2xl shadow-lg shadow-blue-200 active:scale-95 active:bg-blue-700 transition-all duration-150 text-base flex items-center justify-center gap-2 uppercase tracking-wide">
+                    <span>Registrovat na portále</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!-- Sekce s výhodami týmu -->
+        <div class="space-y-4">
+            <div class="flex items-center p-4 bg-white rounded-2xl shadow-sm border border-slate-100">
+                <div class="bg-blue-50 p-3 rounded-xl mr-4 text-blue-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="font-bold text-slate-800 text-sm uppercase tracking-tight">Týmový duch</h3>
+                    <p class="text-slate-500 text-[11px] leading-snug">Motivujme se navzájem</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="text-center py-8 text-slate-400 text-[10px] uppercase tracking-widest font-semibold">
+        <p>&copy; 2026 ALPS TÝM | 10 000 KROKŮ</p>
+    </footer>
+
+    <script>
+        const form = document.getElementById('invite-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const regCard = document.getElementById('registration-card');
+        const successBox = document.getElementById('success-box');
+
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const btnText = submitBtn.querySelector('span');
+            const originalText = btnText.innerText;
+            btnText.innerText = "Odesílám...";
+            submitBtn.disabled = true;
+
+            const formData = new FormData(form);
+
+            try {
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    regCard.classList.add('hidden');
+                    successBox.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                    const data = await response.json();
+                    alert("Chyba: " + (data.errors ? data.errors.map(e => e.message).join(", ") : "Něco se nepovedlo."));
+                    btnText.innerText = originalText;
+                    submitBtn.disabled = false;
+                }
+            } catch (error) {
+                alert("Došlo k chybě při připojení k serveru.");
+                btnText.innerText = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+
+</body>
+</html>
